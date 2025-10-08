@@ -1,32 +1,39 @@
-import Container from "react-bootstrap/Container";
-import Nav from "react-bootstrap/Nav";
-import Navbar from "react-bootstrap/Navbar";
-import NavDropdown from "react-bootstrap/NavDropdown";
+"use client";
 
-export default function Home() {
+import Link from "next/link";
+import { useEffect, useState } from "react";
+
+export default function Header() {
+  const [isSticky, setIsSticky] = useState(false);
+
+  useEffect(() => {
+    const handleScroll = () => setIsSticky(window.scrollY > 100);
+    window.addEventListener("scroll", handleScroll);
+    return () => window.removeEventListener("scroll", handleScroll);
+  }, []);
+
   return (
-    <Navbar expand="lg" className="bg-body-tertiary">
-      <Container>
-        <Navbar.Brand href="#home">React-Bootstrap</Navbar.Brand>
-        <Navbar.Toggle aria-controls="basic-navbar-nav" />
-        <Navbar.Collapse id="basic-navbar-nav">
-          <Nav className="me-auto">
-            <Nav.Link href="#home">Home</Nav.Link>
-            <Nav.Link href="#link">About</Nav.Link>
-            <NavDropdown title="Dropdown" id="basic-nav-dropdown">
-              <NavDropdown.Item href="#action/3.1">Action</NavDropdown.Item>
-              <NavDropdown.Item href="#action/3.2">
-                Another action
-              </NavDropdown.Item>
-              <NavDropdown.Item href="#action/3.3">Something</NavDropdown.Item>
-              <NavDropdown.Divider />
-              <NavDropdown.Item href="#action/3.4">
-                Separated link
-              </NavDropdown.Item>
-            </NavDropdown>
-          </Nav>
-        </Navbar.Collapse>
-      </Container>
-    </Navbar>
+    <header
+      className={`fixed top-0 w-full z-50 transition-all duration-300 ${
+        isSticky ? "bg-black shadow-2xl" : "bg-transparent"
+      }`}
+    >
+      <nav className="flex flex-col sm:flex-row justify-center gap-3 sm:gap-5 py-4 px-4">
+        {[
+          { name: "Home", path: "/" },
+          { name: "About", path: "/about" },
+          { name: "Services", path: "/services" },
+          { name: "Contact", path: "/contact" },
+        ].map((item) => (
+          <Link
+            key={item.name}
+            href={item.path}
+            className="text-white text-base sm:text-lg font-bold transition-all duration-300 hover:[text-shadow:_0_0_16px_rgba(0,255,150,0.5),_0_0_32px_rgba(0,255,120,0.3)]"
+          >
+            {item.name}
+          </Link>
+        ))}
+      </nav>
+    </header>
   );
 }
